@@ -47,7 +47,7 @@ The driver uses a fixed split of 4,275 training and 225 validation samples, Adam
 | --- | --- |
 | `evaluate_compare_fmm_unconditional.py` | Evaluates unconditional samples from checkpoints. Generates initial noise internally and writes a table of means and standard deviations next to the checkpoints. |
 | `sample_FMM_linear.py` | Runs the epoch-545 experiment with two wells under linear conditioning. |
-| `sample_FMM_nonlinear.py` | Seismic likelihood guidance at zero-based trace indices 0, 10, 20, 30, 40, 50 and 60 under nonlinear conditioning. |
+| `sample_FMM_nonlinear.py` | Seismic likelihood guidance on several traces under nonlinear conditioning. |
 | `sample_FMM_linear_analytical.py` | Compare to linear analytical sampling. |
 | `sample_FMM_unconditional_linear_analytical.py` |  Compare to unconditional analytical sampling. |
 
