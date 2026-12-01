@@ -18,9 +18,9 @@ Paths below are relative to the directory containing this README. The archive co
 
 | Location | Contents expected by the code |
 | --- | --- |
-| `data/synthetic_data_new/Univariate_TI/TI/` | One normalized impedance tensor per file. Training uses `0.pt` through `4499.pt`. The test reference is `4500.pt`. The sampling helper also reads training indices from 0 through 255. |
+| `data/synthetic_data_new/Univariate_TI/TI/` | One normalized impedance tensor per file. |
 | `data/compare/` | Prior covariance (`covariance_TI.pt`) and training mean (`X_mean_training_data_1024.pt`) loaded by the linear comparison scripts. |
-| `data/lr2_epoch545/` | Experiment-specific error covariance and bias tables. Some comparison scripts also load previously computed predictions. See the file names in the selected script. |
+| `data/lr2_epoch545/` | Experiment-specific error covariance and bias tables. Some comparison scripts also load previously computed predictions. |
 | `output/checkpoints/` | Model state dictionaries. Each sampling script specifies its expected checkpoint subdirectory and filename. |
 
 The loaders accept a tensor of shape `[64, 64]` or `[1, 64, 64]` and cast it to float32. Inputs must already be normalized. Use tensors prepared with the scaling of the selected checkpoint.
@@ -39,18 +39,18 @@ For four visible GPUs, use
 CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 driver_inversion_FMM.py
 ```
 
-The driver uses a fixed split of 4,275 training and 225 validation samples, AdamW, a learning rate of `2e-4`, a batch size of 16 **per process**, and 2,000 epochs. It records the objective, validation histogram KL divergence and spatial mean/standard-deviation errors after each epoch. Training metrics and loss plots go to `RESULT_DIR`. The driver saves `final_model_epoch_2000.pth` in `CHECKPOINT_DIR` after training. Both directories are defined near the top of the driver. Sampling defaults reference separate experimental checkpoints.
+The driver uses a fixed split of 4,275 training and 225 validation samples, AdamW, a learning rate of `2e-4`, a batch size of 16, and 2,000 epochs. It records the objective, validation histogram KL divergence and spatial mean/standard-deviation errors after each epoch. Training metrics and loss plots go to `RESULT_DIR`. The driver saves `final_model_epoch_2000.pth` in `CHECKPOINT_DIR` after training. Both directories are defined near the top of the driver. Sampling defaults reference separate experimental checkpoints.
 
 ## Evaluate and sample
 
 | Entry point | Experiment and prerequisites |
 | --- | --- |
 | `evaluate_compare_fmm_unconditional.py` | Evaluates unconditional samples from checkpoints matching `output/checkpoints/FMM_inversion/compare_fmm/fmm_model_epoch_*.pth`. Generates initial noise internally and writes a table of means and standard deviations next to the checkpoints. |
-| `sample_FMM_linear_new_analytical_bt_xt.py` | Compares learned and analytical velocity and impedance trajectories under two-well conditioning. Uses the epoch-545 checkpoint, prior statistics, initial noise and the 31-point error tables. Can replot a saved trajectory file with `--trajectory-data`. |
-| `sample_FMM_linear.py` | Runs the epoch-545 comparison with two wells and a 101-point time grid. |
-| `sample_FMM_linear_analytical.py` | Earlier two-well experiment for the epoch-545 checkpoint, including velocity and well-statistic plots. |
-| `sample_FMM_nonlinear.py` | Seismic likelihood guidance at zero-based trace indices 0, 10, 20, 30, 40, 50 and 60. |
-| `sample_FMM_unconditional_linear_analytical.py` | Earlier unconditional sampling and analytical plotting script. Its semivariogram routine is an external dependency and several plotting blocks require repair. |
+| `sample_FMM_linear_new_analytical_bt_xt.py` | Compares learned and analytical velocity and impedance trajectories under two-well conditioning. Uses the epoch-545 checkpoint, prior statistics, initial noise and the 31-steps error model. |
+| `sample_FMM_linear.py` | Runs the epoch-545 experiment with two wells under linear conditioning. |
+| `sample_FMM_nonlinear.py` | Seismic likelihood guidance at zero-based trace indices 0, 10, 20, 30, 40, 50 and 60 under nonlinear conditioning. |
+| `sample_FMM_linear_analytical.py` | Compare to linear analytical sampling. |
+| `sample_FMM_unconditional_linear_analytical.py` |  Compare to unconditional analytical sampling. |
 
 For a short evaluation of one available comparison checkpoint, run
 
