@@ -46,7 +46,7 @@ The driver uses a fixed split of 4,275 training and 225 validation samples, Adam
 | Entry point | Experiment and prerequisites |
 | --- | --- |
 | `evaluate_compare_fmm_unconditional.py` | Evaluates unconditional samples from checkpoints matching `output/checkpoints/FMM_inversion/compare_fmm/fmm_model_epoch_*.pth`. Generates initial noise internally and writes a table of means and standard deviations next to the checkpoints. |
-| `sample_FMM_linear_new_analytical_bt_xt.py` | Compares learned and analytical velocity and impedance trajectories under two-well conditioning. Uses the epoch-545 checkpoint, prior statistics, initial noise and the 31-steps error model. |
+| `sample_FMM_linear_new_analytical_bt_xt.py` | Compares learned and analytical velocity and impedance under two-well conditioning. Uses the epoch-545 checkpoint, prior statistics, initial noise and the 31-steps error model. |
 | `sample_FMM_linear.py` | Runs the epoch-545 experiment with two wells under linear conditioning. |
 | `sample_FMM_nonlinear.py` | Seismic likelihood guidance at zero-based trace indices 0, 10, 20, 30, 40, 50 and 60 under nonlinear conditioning. |
 | `sample_FMM_linear_analytical.py` | Compare to linear analytical sampling. |
