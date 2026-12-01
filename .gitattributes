@@ -1,0 +1,6 @@
+/data/compare/Sigma_training_data_1024.pt filter=lfs diff=lfs merge=lfs -text
+/data/compare/covariance_TI.pt filter=lfs diff=lfs merge=lfs -text
+/data/compare/post_Sigma.pt filter=lfs diff=lfs merge=lfs -text
+/data/lr2_epoch545/error_model_geometric_steps31_bs256_0804_005_v4.pt filter=lfs diff=lfs merge=lfs -text
+/output/checkpoints/compare_fmm/fmm_model_epoch_1000_bs_16_lr2e-4.pth filter=lfs diff=lfs merge=lfs -text
+/output/checkpoints/fmm_model_weights_epoch_545_bs_16_lr25_08_01_14_33_0.39856284300782785.pth filter=lfs diff=lfs merge=lfs -text
