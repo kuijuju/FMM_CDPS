@@ -1,6 +1,6 @@
-# Approximate Bayesian inversion from geophysical data using flow maps
+# Approximate Bayesian inversion of geophysical data using flow maps
 
-This code trains a flow map on synthetic 2D acoustic impedance fields and uses the learned prior in two inverse problems. The linear experiment conditions on impedance along a vertical well and an inclined well. The nonlinear experiment conditions on seven seismic traces through a reflectivity and wavelet-convolution forward model. The analytical comparison scripts examine velocity and impedance trajectories for the linear problem.
+This code trains a flow map on synthetic 2D acoustic impedance fields and uses the learned prior in two inverse problems. The linear conditions on impedance along two wells. The nonlinear conditions on seven seismic traces. The analytical comparison scripts examine velocity and impedance trajectories for the linear conditioning.
 
 ## Environment
 
@@ -66,4 +66,4 @@ Before running the nonlinear experiment, match the error model and sample stesps
 - `practice/` contains supplementary plotting and checkpoint-comparison scripts.
 
 The original repository credits [flow_map_matching](https://github.com/nmboffi/flow_map_matching_public) as a code base.
-Currently, the training dataset for the Diffusion model are available under request (contact me at zhoulin_geo@126.com)
+Currently, the training dataset for the flow maps are available under request (contact me at zhoulin_geo@126.com)
